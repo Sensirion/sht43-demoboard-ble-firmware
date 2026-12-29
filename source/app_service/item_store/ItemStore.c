@@ -493,7 +493,9 @@ static bool FindEnumeratorStartPosition(ItemStoreInfo_t* itemStore,
       skipping -= itemsOnPage;
       break;
     }
-    if (skipping > 0) {
+
+    // Remark: skipping == 0 means: nothing to read from this page.
+    if (skipping >= 0) {
       page_nr =
           itemStore->enumeratorStatus.enumeratingPage.completeTag.nextPage;
     }
